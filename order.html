@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesan Sekarang - Bolu Kukus</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #fff7f7;
+            color: #333;
+        }
+        header {
+            background: #ff7aa2;
+            padding: 20px 40px;
+            color: white;
+            text-align: center;
+        }
+        nav {
+            background: #ff9dbc;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+        section {
+            padding: 40px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h2 {
+            color: #ff4f83;
+        }
+        .order-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+        button {
+            background: #ff4f83;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #e04072;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pesan Sekarang</h1>
+        <p>Dapatkan Bolu Kukus Lembut & Fresh Hari Ini!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">Tentang</a>
+        <a href="products.html">Produk</a>
+        <a href="order.html">Pesan Sekarang</a>
+    </nav>
+
+    <section>
+        <h2>Formulir Pemesanan</h2>
+        <div class="order-box">
+
+            <!-- FORM AKTIF DENGAN SENDWHATSAPP() -->
+            <form onsubmit="return sendWhatsApp()">
+
+                <label>Nama Lengkap</label>
+                <input id="name" type="text" placeholder="Masukkan nama Anda" required>
+
+                <label>Nomor WhatsApp</label>
+                <input id="userphone" type="text" placeholder="08xxxxxxxxxx" required>
+
+                <label>Pilih Produk</label>
+                <select id="product">
+					<option> Bolu Kukus Original</option>
+                    <option>Bolu Kukus Coklat</option>
+                    <option>Bolu Kukus keju</option>
+                    <option>Bolu Kukus Pandan</option>
+					<option>Bolu Kukus Lumer</option>
+					<option>Bolu Kukus Redvelvet</option>
+                    <option>Paket Mix Rasa</option>
+                </select>
+
+                <label>Jumlah Pesanan</label>
+                <input id="qty" type="number" min="1" placeholder="Masukkan jumlah" required>
+
+                <label>Catatan Tambahan</label>
+                <textarea id="note" rows="4" placeholder="Contoh: tanpa topping, kirim jam 3 sore"></textarea>
+
+                <button type="submit">Kirim Pesanan</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function sendWhatsApp() {
+            // nomor admin format WA
+            let admin = "6288980322684";
+
+            // ambil data dari form
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("userphone").value;
+            let product = document.getElementById("product").value;
+            let qty = document.getElementById("qty").value;
+            let note = document.getElementById("note").value;
+
+            // buat pesan WhatsApp
+            let msg =
+                "Halo Admin, saya ingin memesan:%0A" +
+                "Nama: " + name + "%0A" +
+                "Nomor WA: " + phone + "%0A" +
+                "Produk: " + product + "%0A" +
+                "Jumlah: " + qty + "%0A" +
+                "Catatan: " + note + "%0A%0A" +
+                "Mohon konfirmasi ya 😊";
+
+            // buka WhatsApp
+            let url = "https://wa.me/" + admin + "?text=" + msg;
+            window.open(url, "_blank");
+
+            return false; // agar form tidak reload
+        }
+    </script>
+
+</body>
+</html>
